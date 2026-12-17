@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:#0e241d;color:#f6f3ee;font:500 17px/1.5 'Bricolage Grotesque',system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:360px}
+h1{font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 6px}
+.sub{margin:0 0 26px;color:#d9b97a}
+.presente{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#f6f3ee;color:#0e241d;margin-bottom:24px;box-shadow:0 30px 60px #0008}
+.miolo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12px}
+.janela{height:84px;overflow:hidden}
+#rolo div{height:84px;line-height:84px;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:#c2182f;white-space:nowrap}
+.aba,.fita,.laco{position:absolute;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .5s}
+.aba{top:0;bottom:0;width:50%;background:#c2182f radial-gradient(#ffffff26 2px,transparent 2.5px) 0 0/26px 26px}
+.esq{left:0}.dir{right:0}
+.fita{background:#e6c47c}
+.v{top:0;bottom:0;left:calc(50% - 17px);width:34px}
+.h{left:0;right:0;top:calc(50% - 17px);height:34px}
+.laco{left:50%;top:50%;width:150px;margin:-60px 0 0 -75px;fill:#e6c47c;stroke:#b8914a;stroke-width:2;animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{50%{scale:1.08}}
+.aberto .laco{transform:scale(0) rotate(120deg);opacity:0}
+.aberto .h{transform:translateX(105%);transition-delay:.2s}
+.aberto .v{transform:translateY(-105%);transition-delay:.3s}
+.aberto .esq{transform:translateX(-101%);transition-delay:.7s}
+.aberto .dir{transform:translateX(101%);transition-delay:.7s}
+section{animation:sobe .6s cubic-bezier(.16,1,.3,1)}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+h2{font-size:1.4rem;margin:0 0 12px}
+input,button{width:100%;font:800 1.05rem 'Bricolage Grotesque',system-ui,sans-serif;border-radius:99px;padding:16px;text-align:center}
+input{background:transparent;border:1.5px solid #ffffff4d;color:#fff}
+input:focus{border-color:#e6c47c;outline:none}
+button{margin-top:10px;border:0;background:#f6f3ee;color:#0e241d;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),background .25s}
+button:hover{background:#e6c47c}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+button.leve{background:transparent;color:#f6f3ee;border:1.5px solid #ffffff4d}
+button.leve:hover{background:#ffffff14}
+:focus-visible{outline:2px solid #e6c47c;outline-offset:3px}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;opacity:0;pointer-events:none}
+#aviso{color:#ffb4a8;min-height:1.5em}
+#teste{font-size:.8rem;color:#d9b97a}
+ul{list-style:none;margin:0;padding:0;text-align:left}
+li{display:flex;gap:6px;align-items:center;border-bottom:1px solid #ffffff1f;padding:7px 0}
+li span{flex:1}
+li button{width:auto;margin:0;padding:5px 11px;font-size:.75rem}
+.presente:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#fff0 40%,#fff5 50%,#fff0 60%);transform:translateX(-120%);animation:reflexo 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes reflexo{55%,100%{transform:translateX(120%)}}
+.aberto:after{display:none}
+h1,.sub{animation:sobe .8s cubic-bezier(.16,1,.3,1) backwards}.sub{animation-delay:.15s}
+.presente{animation:sobe .9s .25s cubic-bezier(.16,1,.3,1) backwards}
+.neve{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;animation:nevar linear infinite}
+@keyframes nevar{to{transform:translate(30px,105vh)}}
+.confete{position:fixed;top:38%;left:50%;width:8px;height:14px;border-radius:2px;pointer-events:none;animation:estoura 1.8s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes estoura{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+body{background:radial-gradient(120% 70% at 50% 0,#1d4a3b,#0e241d 60%,#081712) fixed}
+.luzes{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:1.5px solid #ffffff26;pointer-events:none}
+.luzes i{width:9px;height:13px;margin-top:2px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:pisca 1.8s ease-in-out infinite alternate}
+@keyframes pisca{to{opacity:.3;box-shadow:0 0 4px var(--c)}}
+h1{background:linear-gradient(#fff 45%,#e6c47c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:2.8rem;padding-bottom:4px}
+.presente{box-shadow:0 30px 60px #0008,0 0 0 1px #e6c47c80,0 0 70px #e6c47c26}
+.barra{height:6px;border-radius:9px;background:#ffffff1a;overflow:hidden;margin:22px 40px 6px}
+.barra i{display:block;height:100%;width:0;background:#e6c47c;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+#conta{margin:0;font-size:.85rem;color:#f6f3eeb3;min-height:1.4em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="palco">
+<h1>Amigo Secreto</h1><p class="sub">Natal 2026</p>
+<div class="presente" id="presente" aria-hidden="true">
+  <div class="miolo"><div id="legenda">Seu amigo secreto é</div><div class="janela"><div id="rolo"></div></div><div>Feliz Natal!</div></div>
+  <div class="aba esq"></div><div class="aba dir"></div><div class="fita v"></div><div class="fita h"></div>
+  <svg class="laco" viewBox="0 0 150 120"><path d="M75 60C50 10 2 22 12 52c7 22 40 18 63 8ZM75 60c25-50 73-38 63-8-7 22-40 18-63 8ZM70 66 42 112l16-4 8 12 14-52ZM80 66l28 46-16-4-8 12-14-52Z"/><circle cx="75" cy="60" r="14"/></svg>
+</div>
+<section id="entrada"><h2>Quem é você?</h2><input id="meu" placeholder="Digite seu nome" autocomplete="off" aria-label="Seu nome"><button id="entrar">Continuar</button><button id="admin" class="leve" type="button">Painel do organizador</button></section>
+<section id="confirma" hidden><h2 id="pergunta"></h2><button id="sim">Sim, sou eu</button><button id="nao" class="leve">Não, voltar</button></section>
+<section id="jogo" hidden><h2 id="ola"></h2><div id="resultado" class="so-leitor" aria-live="polite" hidden>Seu amigo secreto é <strong id="nome"></strong></div><button id="sortear">Abrir meu presente</button><button id="sair" class="leve" hidden>Esconder e sair</button></section>
+<section id="painel" hidden><h2 id="total"></h2><ul id="lista"></ul><button id="zerar">Reiniciar sorteio</button><button id="fechar" class="leve">Sair do painel</button></section>
+<div class="barra"><i id="barra"></i></div><p id="conta"></p>
+<p id="aviso" role="alert"></p><p id="teste" hidden>Modo de teste: banco de dados ainda não configurado.</p>
+</main>
+<script>
+// ===== CONFIGURE AQUI =====
+const BANCO = "https://sorteio-394ab-default-rtdb.firebaseio.com"; // cole o endereço do Firebase, ex.: "https://seu-projeto-default-rtdb.firebaseio.com"
+const SENHA_DO_PAINEL = "painel-alan";
+const PARTICIPANTES = ["Jeniffer","Luzia","Mel","Maycon","Carlos","Laura","Robson","Eliane","Kauany","Alan"];
+// ==========================
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+let memoria={},eu=-1,banco=null;
+const local=()=>{try{return JSON.parse(localStorage.getItem("sorteio"))||{}}catch(e){return memoria}};
+const salvar=d=>{memoria=d;try{localStorage.setItem("sorteio",JSON.stringify(d))}catch(e){}};
+async function conectar(){
+  if(!BANCO||banco)return banco;
+  const base="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+  const [app,db]=await Promise.all([import(base+"app.js"),import(base+"database.js")]);
+  const no=db.ref(db.getDatabase(app.initializeApp({databaseURL:BANCO})),"sorteio");
+  return banco={db,no};
+}
+async function ler(){
+  if(!BANCO)return local();
+  const{db,no}=await conectar();return(await db.get(no)).val()||{};
+}
+// Transação: se duas pessoas sortearem juntas, o banco processa uma de cada vez
+async function alterar(mudar){
+  if(!BANCO){const d=local();mudar(d);salvar(d);return d}
+  const{db,no}=await conectar();
+  const r=await db.runTransaction(no,atual=>{const d=atual||{};mudar(d);return d},{applyLocally:false});
+  return r.snapshot.val()||{};
+}
+// Aleatório, sem repetir, sem tirar a si mesmo e sem deixar o último sem opção
+function escolher(dados,eu,total){
+  const todos=[...Array(total).keys()],usados=Object.values(dados);
+  const livres=todos.filter(i=>!usados.includes(i));
+  const faltam=todos.filter(i=>i!==eu&&!("p"+i in dados));
+  const boas=livres.filter(t=>t!==eu&&!(faltam.length===1&&livres.find(x=>x!==t)===faltam[0]));
+  return boas[crypto.getRandomValues(new Uint32Array(1))[0]%boas.length];
+}
+const falha=()=>$("aviso").textContent="Não foi possível conectar. Verifique a internet e tente de novo.";
+// Distância entre dois nomes: letras trocadas, faltando, sobrando ou invertidas
+function distancia(a,b){
+  const m=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=0;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])m[i][j]=Math.min(m[i][j],m[i-2][j-2]+1);
+  }
+  return m[a.length][b.length];
+}
+function reconhecer(texto){
+  const t=norm(texto).replace(/[^a-z ]/g,"");
+  const notas=PARTICIPANTES.map((n,i)=>({i,d:Math.min(distancia(t,norm(n)),distancia(t.split(" ")[0],norm(n))),max:norm(n).length>4?2:1})).sort((a,b)=>a.d-b.d);
+  const [a,b]=notas;
+  return a.d<=a.max&&a.d<b.d?a.i:-1;
+}
+function revelar(i,animar){
+  const outros=PARTICIPANTES.filter((_,k)=>k!==eu);
+  const nomes=animar?[...Array(28)].map((_,k)=>outros[k%outros.length]):[];
+  nomes.push(PARTICIPANTES[i]);
+  const rolo=$("rolo");
+  rolo.replaceChildren(...nomes.map(n=>{const d=document.createElement("div");d.textContent=n;return d}));
+  rolo.style.transition="none";rolo.style.transform="translateY(0)";rolo.offsetHeight;
+  rolo.style.transition=animar?"transform 3.2s cubic-bezier(.12,.75,.15,1) 1.1s":"none";
+  rolo.style.transform="translateY(-"+(nomes.length-1)*84+"px)";
+  $("presente").className="presente aberto";$("nome").textContent=PARTICIPANTES[i];$("sortear").hidden=true;
+  const fim=()=>{$("resultado").hidden=false;$("sair").hidden=false};
+  animar?setTimeout(()=>{fim();confete()},4300):fim();
+}
+function inicio(){
+  progresso();
+  eu=-1;$("presente").className="presente";$("presente").style.display="";$("meu").value="";$("aviso").textContent="";
+  for(const id of["confirma","jogo","painel","resultado","sair"])$(id).hidden=true;
+  $("entrada").hidden=false;$("sortear").hidden=false;$("sortear").disabled=false;
+}
+async function painel(){
+  const dados=await ler();
+  $("entrada").hidden=true;$("painel").hidden=false;$("presente").style.display="none";
+  $("total").textContent=Object.keys(dados).length+" de "+PARTICIPANTES.length+" já sortearam";
+  $("lista").replaceChildren(...PARTICIPANTES.map((n,i)=>{
+    const li=document.createElement("li"),s=document.createElement("span");li.append(s);
+    const t=dados["p"+i];s.textContent=n+(t===undefined?" (falta)":" (sorteou)");
+    if(t!==undefined){
+      const botao=(txt,fn)=>{const b=document.createElement("button");b.textContent=txt;b.className="leve";b.onclick=fn;li.append(b)};
+      botao("Ver",()=>s.textContent=n+" tirou "+PARTICIPANTES[t]);
+      botao("Liberar",async()=>{if(!confirm("Liberar "+n+" para sortear de novo?"))return;await alterar(d=>{delete d["p"+i]}).catch(falha);painel()});
+    }
+    return li;
+  }));
+}
+async function abrirPainel(senha){
+  $("aviso").textContent="";
+  if(senha!==SENHA_DO_PAINEL){$("aviso").textContent="Senha do painel incorreta.";return}
+  try{await painel()}catch(e){falha()}
+}
+$("admin").onclick=()=>{
+  const senha=prompt("Digite a senha do organizador:");
+  if(senha!==null)abrirPainel(senha.trim());
+};
+$("entrar").onclick=async()=>{
+  $("aviso").textContent="";
+  try{
+    if($("meu").value.trim()===SENHA_DO_PAINEL)return await painel();
+    const i=reconhecer($("meu").value);
+    if(i<0)return $("aviso").textContent="Não consegui identificar. Digite seu nome mais uma vez.";
+    eu=i;$("entrada").hidden=true;$("confirma").hidden=false;
+    $("pergunta").textContent="Você é "+PARTICIPANTES[eu]+"?";
+  }catch(e){falha()}
+};
+$("meu").onkeydown=e=>{if(e.key==="Enter")$("entrar").click()};
+$("nao").onclick=inicio;
+$("sim").onclick=async()=>{
+  try{
+    const dados=await ler();
+    $("confirma").hidden=true;$("jogo").hidden=false;$("ola").textContent="Olá, "+PARTICIPANTES[eu]+"!";
+    if("p"+eu in dados)revelar(dados["p"+eu],false);
+  }catch(e){falha()}
+};
+$("sortear").onclick=async()=>{
+  $("sortear").disabled=true;$("aviso").textContent="";
+  try{
+    const d=await alterar(d=>{if(!("p"+eu in d))d["p"+eu]=escolher(d,eu,PARTICIPANTES.length)});
+    revelar(d["p"+eu],true);setTimeout(progresso,4300);
+  }catch(e){falha();$("sortear").disabled=false}
+};
+$("zerar").onclick=async()=>{
+  if(!confirm("Tem certeza? Isso apagará os resultados e permitirá que todos os 10 participantes abram um novo presente. A lista de participantes será mantida."))return;
+  $("zerar").disabled=true;
+  try{
+    await alterar(d=>{for(const k of Object.keys(d))delete d[k]});
+    await painel();
+    await progresso();
+    $("aviso").textContent="Sorteio reiniciado! Os participantes foram mantidos.";
+  }catch(e){falha()}
+  finally{$("zerar").disabled=false}
+};
+$("sair").onclick=$("fechar").onclick=inicio;
+$("teste").hidden=!!BANCO;
+
+function enfeite(classe,estilo){const e=document.createElement("i");e.className=classe;e.style.cssText=estilo;document.body.append(e);return e}
+function confete(){
+  for(let k=0;k<60;k++){const e=enfeite("confete",`background:${["#e6c47c","#c2182f","#f6f3ee","#3fa37a"][k%4]};--x:${(Math.random()-.5)*90}vw;--y:${(Math.random()-.4)*80}vh`);setTimeout(()=>e.remove(),1900)}
+}
+for(let k=0;k<35;k++){const t=2+Math.random()*4;enfeite("neve",`left:${Math.random()*100}%;width:${t}px;height:${t}px;opacity:${.25+Math.random()*.4};animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*19}s`)}
+async function progresso(){
+  try{const n=Object.keys(await ler()).length,t=PARTICIPANTES.length;
+  $("barra").style.width=n/t*100+"%";$("conta").textContent=n+" de "+t+" presentes abertos";}catch(e){}
+}
+const luzes=enfeite("luzes","");
+for(let k=0;k<11;k++){const l=document.createElement("i");l.style.cssText=`--c:${["#ff5c6c","#ffd166","#5ee0a0","#72c7ff"][k%4]};animation-delay:${k%3*.45}s`;luzes.append(l)}
+progresso();
+</script>
+</body>
+</html>
